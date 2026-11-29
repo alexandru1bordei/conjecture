@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-11-28T15:15:25.880397+00:00",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "independent_statement_audit_exit_code": 0,
+  "axioms": {
+    "TreeForcing.verified_graph_conjecture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TreeForcing.verified_eventual_graph_conjecture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TreeForcing.verified_tree_no_greatest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "kernel_replayed_modules": [
+    "TreeForcing.ArmCounts",
+    "TreeForcing.ArmModel",
+    "TreeForcing.ArmTree",
+    "TreeForcing.BalancedConstruction",
+    "TreeForcing.GraphArms",
+    "TreeForcing.GraphCanonicalAdjacency",
+    "TreeForcing.GraphCanonicalData",
+    "TreeForcing.GraphCanonicalEncoding",
+    "TreeForcing.GraphCardinality",
+    "TreeForcing.GraphCounts",
+    "TreeForcing.GraphDecomposition",
+    "TreeForcing.GraphEncoding",
+    "TreeForcing.GraphPathClassification",
+    "TreeForcing.GraphRealization",
+    "TreeForcing.GraphSemantics",
+    "TreeForcing.GraphTarget",
+    "TreeForcing.GraphTheorem",
+    "TreeForcing.GraphTransport",
+    "TreeForcing.GraphWitnesses",
+    "TreeForcing.LowCounts",
+    "TreeForcing.Main",
+    "TreeForcing.ModelTheorem",
+    "TreeForcing.TreeLeaves",
+    "TreeForcing.TreeStructure"
+  ],
+  "kernel_replay_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "maximum_parallel_kernel_replays": 2,
+  "scope": "All actual finite simple trees, all p >= 5, all n >= 2*p+1",
+  "remaining_formal_proof_gaps": []
+}
