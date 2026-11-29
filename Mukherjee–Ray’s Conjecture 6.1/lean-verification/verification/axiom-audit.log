@@ -1,0 +1,51 @@
+TreeForcing.verified_tree_no_greatest (p n : ℕ) (hp : LE.le.{0} 5 p)
+  (hn : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 p) 1) n) :
+  ¬∃ T,
+      SimpleGraph.IsTree.{0} T ∧
+        Eq.{1} (TreeForcing.graphLeafCount.{0} T) p ∧
+          ∀ (U : SimpleGraph.{0} (Fin n)),
+            SimpleGraph.IsTree.{0} U →
+              Eq.{1} (TreeForcing.graphLeafCount.{0} U) p →
+                ∀ (k : ℕ), LE.le.{0} (TreeForcing.graphCoefficient.{0} U k) (TreeForcing.graphCoefficient.{0} T k)
+'TreeForcing.verified_graph_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeForcing.verified_eventual_graph_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeForcing.verified_tree_no_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeForcing.GraphConjectureWithExplicitThreshold : Prop :=
+∀ (p n : ℕ),
+  5 ≤ p →
+    2 * p + 1 ≤ n →
+      ∀ (T : SimpleGraph (Fin n)),
+        T.IsTree →
+          TreeForcing.graphLeafCount T = p →
+            ∃ U,
+              U.IsTree ∧
+                TreeForcing.graphLeafCount U = p ∧
+                  ∃ k, TreeForcing.graphCoefficient T k < TreeForcing.graphCoefficient U k
+def TreeForcing.EventualGraphConjecture : Prop :=
+∀ (p : ℕ),
+  5 ≤ p →
+    ∃ N,
+      ∀ (n : ℕ),
+        N ≤ n →
+          ¬∃ T,
+              T.IsTree ∧
+                TreeForcing.graphLeafCount T = p ∧
+                  ∀ (U : SimpleGraph (Fin n)),
+                    U.IsTree →
+                      TreeForcing.graphLeafCount U = p →
+                        ∀ (k : ℕ), TreeForcing.graphCoefficient U k ≤ TreeForcing.graphCoefficient T k
+def TreeForcing.graphCoefficient.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → ℕ :=
+fun {V} [Fintype V] G k => Fintype.card { S // S.card = k ∧ TreeForcing.ConnectedForcing G ↑S }
+def TreeForcing.graphLeafCount.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ :=
+fun {V} G => Nat.card { v // Nat.card { w // G.Adj v w } = 1 }
+def TreeForcing.ConnectedForcing.{u_1} : {V : Type u_1} → SimpleGraph V → Set V → Prop :=
+fun {V} G S => (SimpleGraph.induce S G).Connected ∧ TreeForcing.IsZeroForcing G S
+def TreeForcing.IsZeroForcing.{u_1} : {V : Type u_1} → SimpleGraph V → Set V → Prop :=
+fun {V} G S => ∀ (v : V), TreeForcing.Black G S v
+inductive TreeForcing.Black.{u_1} : {V : Type u_1} → SimpleGraph V → Set V → V → Prop
+number of parameters: 3
+constructors:
+TreeForcing.Black.initial : ∀ {V : Type u_1} {G : SimpleGraph V} {S : Set V} {v : V}, v ∈ S → TreeForcing.Black G S v
+TreeForcing.Black.force : ∀ {V : Type u_1} {G : SimpleGraph V} {S : Set V} {u v : V},
+  TreeForcing.Black G S u →
+    G.Adj u v → (∀ (w : V), G.Adj u w → w ≠ v → TreeForcing.Black G S w) → TreeForcing.Black G S v
