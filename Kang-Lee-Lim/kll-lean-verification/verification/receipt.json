@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-01T05:09:35.482861+00:00",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependency_integrity": {
+    "mathlib": {
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "expected_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "plausible": {
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "expected_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "LeanSearchClient": {
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "expected_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "importGraph": {
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "expected_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "proofwidgets": {
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "expected_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "aesop": {
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "expected_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "Qq": {
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "expected_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "batteries": {
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "expected_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "Cli": {
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "expected_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    }
+  },
+  "clean_owned_source_rebuild": true,
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "independent_statement_audit_exit_code": 0,
+  "owned_axiom_audit_exit_code": 0,
+  "owned_declarations_audited": 1024,
+  "axioms": {
+    "KLL.kang_lee_lim_conjecture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KLL.kang_lee_lim_conjecture_maximalNoncrossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KLL.source_cluster_polynomial_logConcavity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "kernel_replayed_modules": [
+    "KLL.BoundarySpecialization",
+    "KLL.ClusterPaths",
+    "KLL.ClusterSeeds",
+    "KLL.Conjecture",
+    "KLL.Exchange",
+    "KLL.Flippable",
+    "KLL.Flips",
+    "KLL.Geometry",
+    "KLL.IndependentAudit",
+    "KLL.IntegerMutation",
+    "KLL.MatrixFlip",
+    "KLL.MaximalTriangulation",
+    "KLL.NaturalCoeffs",
+    "KLL.Newton",
+    "KLL.Plucker",
+    "KLL.Ptolemy",
+    "KLL.RealRoots",
+    "KLL.SurfaceEdges",
+    "KLL.SurfaceFrozen",
+    "KLL.SurfaceFrozenMutation",
+    "KLL.SurfaceIntegral",
+    "KLL.SurfaceMatrix",
+    "KLL.SurfacePatch",
+    "KLL.SurfacePrincipal",
+    "KLL.Verified"
+  ],
+  "kernel_replay_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "kernel_replay_selections": {
+    "KLL.BoundarySpecialization": [
+      "KLL.BoundarySpecialization"
+    ],
+    "KLL.ClusterPaths": [
+      "KLL.ClusterPaths"
+    ],
+    "KLL.ClusterSeeds": [
+      "KLL.ClusterSeeds"
+    ],
+    "KLL.Conjecture": [
+      "KLL.Conjecture"
+    ],
+    "KLL.Exchange": [
+      "KLL.Exchange"
+    ],
+    "KLL.Flippable": [
+      "KLL.Flippable"
+    ],
+    "KLL.Flips": [
+      "KLL.Flips"
+    ],
+    "KLL.Geometry": [
+      "KLL.Geometry"
+    ],
+    "KLL.IndependentAudit": [
+      "KLL.IndependentAudit"
+    ],
+    "KLL.IntegerMutation": [
+      "KLL.IntegerMutation"
+    ],
+    "KLL.MatrixFlip": [
+      "KLL.MatrixFlip"
+    ],
+    "KLL.MaximalTriangulation": [
+      "KLL.MaximalTriangulation"
+    ],
+    "KLL.NaturalCoeffs": [
+      "KLL.NaturalCoeffs"
+    ],
+    "KLL.Newton": [
+      "KLL.Newton"
+    ],
+    "KLL.Plucker": [
+      "KLL.Plucker"
+    ],
+    "KLL.Ptolemy": [
+      "KLL.Ptolemy"
+    ],
+    "KLL.RealRoots": [
+      "KLL.RealRoots"
+    ],
+    "KLL.SurfaceEdges": [
+      "KLL.SurfaceEdges"
+    ],
+    "KLL.SurfaceFrozen": [
+      "KLL.SurfaceFrozen"
+    ],
+    "KLL.SurfaceFrozenMutation": [
+      "KLL.SurfaceFrozenMutation"
+    ],
+    "KLL.SurfaceIntegral": [
+      "KLL.SurfaceIntegral"
+    ],
+    "KLL.SurfaceMatrix": [
+      "KLL.SurfaceMatrix"
+    ],
+    "KLL.SurfacePatch": [
+      "KLL.SurfacePatch"
+    ],
+    "KLL.SurfacePrincipal": [
+      "KLL.SurfacePrincipal"
+    ],
+    "KLL.Verified": [
+      "KLL.Verified"
+    ]
+  },
+  "checker_invocations": 25,
+  "max_parallel_checker_processes": 1,
+  "max_internal_module_tasks_scheduled": 1,
+  "import_only_module_no_declarations": [
+    "KLL"
+  ],
+  "source_unchanged_during_verification": true,
+  "source_hashes": "sha256.json",
+  "forbidden_proof_shortcuts_found": [],
+  "scope_statement": "All finite polygon sizes, all maximal noncrossing triangulations, all unit single-lamination interval cuts with anchor outside, and all target arcs; original specialized FZ finite products, all mutable directions, integer frozen row, all finite paths, unique polynomial representative, natural coefficients, negative real roots, and coefficient log-concavity.",
+  "scope_review_document": "formal-scope-review.txt",
+  "limits": "Kernel verification does not certify worldwide priority or external peer review."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "READY",
+  "targets": [
+    "KLL.kang_lee_lim_conjecture",
+    "KLL.kang_lee_lim_conjecture_maximalNoncrossing",
+    "KLL.source_cluster_polynomial_logConcavity"
+  ],
+  "scope_statement": "All finite polygon sizes, all maximal noncrossing triangulations, all unit single-lamination interval cuts with anchor outside, and all target arcs; original specialized FZ finite products, all mutable directions, integer frozen row, all finite paths, unique polynomial representative, natural coefficients, negative real roots, and coefficient log-concavity."
+}

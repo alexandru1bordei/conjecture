@@ -1,0 +1,137 @@
+INDEPENDENT FORMAL-SCOPE REVIEW
+Reviewer: agent C. Date: 2026-12-01.
+Verdict: the final formal statements match the current disk conjecture in
+its standard combinatorial polygon model. No unproved recurrence,
+normalization, root property, log-concavity assumption, or missing
+mutation-direction premise was identified. Mechanical verification is
+reported separately by the actual harness receipt.
+
+1. PRECISE SOURCE
+Kang, Lee and Lim, Unimodality and Cluster Algebras from Surfaces,
+arXiv:2508.04396v4, 19 November 2026, Definition20 and Conjecture1.
+https://arxiv.org/html/2508.04396v4
+The current conjecture is restricted to an unpunctured disk, a lamination
+consisting of one curve, and arbitrary arcs. All initial mutable variables
+are set to one and the one geometric frozen variable is q. Earlier
+annular claims concern the broader superseded statement.
+
+In an unpunctured disk the admissible curve is a boundary-to-boundary
+chord; closed curves are contractible and the other allowed curve classes
+require punctures. The one-curve condition has unit multiplicity. Repeated
+parallel curves, or a curve counted with multiplicity greater than one,
+are outside this statement and are distinguished in the source.
+
+2. COMPLETE GEOMETRIC DOMAIN
+The formal model lists polygon vertices cyclically, starting at the
+chosen arc endpoint, called0. The other endpoint is any b with0<b<=n.
+Thus anchoring at0 is a coordinate convention for arbitrary source arcs.
+A single chord partitions the cyclic vertices into two intervals; choose
+the interval not containing0 as[lo,hi], with0<lo. Complementing the side
+names preserves all crossing numbers. The theorem actually allows more
+interval parameters than admissible non-boundary-parallel curves require,
+which strengthens the domain instead of excluding valid inputs.
+
+MaximalNoncrossing is an arbitrary bounded finite maximal noncrossing
+chord set. Its recursive Triangulation realization is PROVED by
+MaximalNoncrossing.exists_recursive, not supplied as an input certificate.
+Geometry derives actual crossed edges and triangles. The initial arc
+traversal correctly skips edges incident to the anchor and initializes
+only on genuine first crossed edges whose starting sides belong to the
+initial triangulation. No abstract UV or corridor representation is part
+of the source data.
+
+3. ACTUAL COEFFICIENT MODEL AND GLOBAL COHERENCE
+Ptolemy defines normalized propagation on the actual extracted strip.
+Plucker constructs a global two-dimensional vector realization for every
+initial triangulation and its assigned lambda lengths. Its all-quadrilateral
+Ptolemy identities follow from the determinant identity; existence and
+coherence are not axioms. The actual normalized expansion is proved equal
+to the global coordinate, including entry, exit and boundary normalization.
+Positive initial lengths imply positivity on every chord, closing all
+exchange denominators at positive q.
+
+A square-root normalization is used first at positive q. The resulting
+coefficient object is an actual polynomial in R[X], with a proved lift
+from N[X]; the root argument then concerns this polynomial over C, not a
+choice of complex square root.
+
+4. ORIGINAL FZ ARRAYS, FROZEN ROW AND MUTABLE DOMAIN
+SurfaceMatrix defines the actual signed adjacency by contributions from
+all triangles. SurfacePatch proves every actual flip has a genuine
+quadrilateral patch plus an outside context with zero incidence at both
+diagonals. SurfacePrincipal proves the FULL global principal FZ mutation,
+including the correct diagonal-label permutation; this is not a theorem
+only about an isolated five-label matrix.
+
+SurfaceFrozen defines the frozen row as the actual finite weighted column
+sum -1/2*sum(B_ej*d_e). SurfaceFrozenMutation proves its complete rational
+row update. SurfaceIntegral proves that EVERY internal mutable column is
+actually integral, with value in{-1,0,1}; it uses actual flippability and
+the SAME patch's removed-edge identification. IntegerMutation then proves
+the literal integer FZ frozen-row formula on every mutable column.
+The half-integral supplementary boundary columns are NEVER cast into an
+integer source row or treated as mutable. P.pivot_internal proves that
+every encoded step mutates an internal diagonal. Conversely
+clusterStep_exists_at_every_mutable proves a next step for EVERY allowed
+internal source column, so the encoding has not silently discarded moves.
+
+ClusterSeeds uses literal finite positive and negative FZ monomial
+products and the exact one-frozen-variable exchange quotient. Actual
+matrices, row values and current edge sets are used. BoundarySpecialization
+proves boundary values stay one along EVERY reachable path, and formally
+proves that retaining these factors equals deleting them as in the
+published one-frozen-variable presentation.
+
+The public clusterStep_actual_source_update bundles actual variable,
+principal-matrix and INTEGER frozen-row mutation laws for each source
+step. These laws are proved consequences, not assumptions of the final
+conjecture.
+
+5. ALL PATHS, EXISTENCE, AND UNIQUE POLYNOMIAL
+ClusterPath is the reflexive transitive closure of actual source steps.
+Coherence identifies values on the CURRENT edges with the global lambda
+coordinates; absent labels are not assumed to have specified values.
+It holds along EVERY finite mutation path, not one preferred word.
+
+Constructive root-fan flips reach every target arc. Theorem
+exists_clusterPath_target supplies actual target-producing paths at EVERY
+positive q. Thus RepresentsClusterArc is not a vacuous universal predicate.
+The canonical polynomial is proved to represent the target under every
+such path. Equality of polynomial evaluation on the infinite positive
+half-line proves uniqueness. No finite sample, bounded-rank computation,
+or already-log-concave polynomial premise is used to infer the result.
+This is an exact functional semantics for the specialized one-variable
+cluster polynomial, not a claim about a separately introduced Lean type
+of unspecialized multivariate rational functions.
+
+6. FINAL CONCLUSIONS
+KLL.kang_lee_lim_conjecture has only polygon/triangulation/cut/arc input
+parameters. It constructs the unique coefficient polynomial representing
+the source arc and proves natural coefficients, coefficient log-concavity,
+and strictly negative real zeros. It assumes no UVPair, no HasUVOutput,
+no real-rootedness, and no coefficient inequality.
+KLL.kang_lee_lim_conjecture_maximalNoncrossing gives the same result for an
+arbitrary ordinary maximal noncrossing chord set, using a proved realization.
+KLL.source_cluster_polynomial_logConcavity applies uniqueness to any
+polynomial representing the source arc. Its representation premise is
+justified nonvacuously by the stronger existence theorem, not substituted
+for the requested solution.
+
+RealRoots proves the two update operators preserve upper-half-plane
+nonvanishing. Ptolemy constructs the update certificate from interval
+geometry, without assuming it. Newton proves the coefficient inequality
+from real-rootedness and nonnegativity in the local project. NaturalCoeffs
+supplies the exact N[X] coefficient lift.
+
+7. LIMITS OF THE CLAIM
+The formalized domain is the standard combinatorial model of marked disks,
+not a separately defined Lean topological-surface type. The source-to-model
+translation is stated explicitly above. The conclusion covers every size,
+triangulation, unit cut and arc in that model. Finite case checking of local
+quadrilateral colors proves universal local identities; the unrelated
+A5 printed-example audit is not used in the conjecture proof.
+
+This review assesses semantic scope. The independent verification harness
+checks all declarations, standard axiom dependence, pinned dependencies,
+clean tracked dependency trees, unchanged sources and stock-kernel replay.
+Neither process certifies worldwide priority or external human peer review.

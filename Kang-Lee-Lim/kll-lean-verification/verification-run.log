@@ -1,0 +1,67 @@
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env lean --version
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/mathlib rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/mathlib diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/plausible rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/plausible diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/LeanSearchClient rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/LeanSearchClient diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/importGraph rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/importGraph diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/proofwidgets rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/proofwidgets diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/aesop rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/aesop diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Qq rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Qq diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/batteries rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/batteries diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Cli rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Cli diff --quiet HEAD --
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake build KLL KLL.BoundarySpecialization KLL.ClusterPaths KLL.ClusterSeeds KLL.Conjecture KLL.Exchange KLL.Flippable KLL.Flips KLL.Geometry KLL.IndependentAudit KLL.IntegerMutation KLL.MatrixFlip KLL.MaximalTriangulation KLL.NaturalCoeffs KLL.Newton KLL.Plucker KLL.Ptolemy KLL.RealRoots KLL.SurfaceEdges KLL.SurfaceFrozen KLL.SurfaceFrozenMutation KLL.SurfaceIntegral KLL.SurfaceMatrix KLL.SurfacePatch KLL.SurfacePrincipal KLL.Verified
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env lean Audit.lean
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env lean IndependentAudit.lean
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env lean OwnedAudit.lean
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.BoundarySpecialization
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.ClusterPaths
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.ClusterSeeds
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Conjecture
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Exchange
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Flippable
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Flips
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Geometry
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.IndependentAudit
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.IntegerMutation
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.MatrixFlip
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.MaximalTriangulation
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.NaturalCoeffs
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Newton
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Plucker
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Ptolemy
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.RealRoots
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfaceEdges
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfaceFrozen
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfaceFrozenMutation
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfaceIntegral
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfaceMatrix
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfacePatch
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.SurfacePrincipal
+Running /Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/bin/lake env leanchecker --verbose KLL.Verified
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/mathlib rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/mathlib diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/plausible rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/plausible diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/LeanSearchClient rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/LeanSearchClient diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/importGraph rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/importGraph diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/proofwidgets rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/proofwidgets diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/aesop rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/aesop diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Qq rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Qq diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/batteries rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/batteries diff --quiet HEAD --
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Cli rev-parse HEAD
+Running git -C /Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/kll-lean-verification/.lake/packages/Cli diff --quiet HEAD --
+{"status": "PASS", "owned_declarations_audited": 1024, "kernel_replayed_modules": 25}

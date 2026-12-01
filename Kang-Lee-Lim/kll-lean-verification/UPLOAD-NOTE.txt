@@ -1,0 +1,23 @@
+GITHUB UPLOAD PACKAGE
+
+Upload this folder as-is, or extract kll-lean-verification.zip and upload
+its kll-lean-verification directory. Keep verification/logs.zip zipped.
+The clean package contains 43 files, below the requested 100-file limit.
+
+The Lean proof, pinned dependencies, reproduction scripts, README,
+formal scope review, original PASS receipt and source hashes are preserved.
+Every one of the 37 files listed in verification/sha256.json is unchanged
+byte-for-byte from the successfully verified package. This is a packaging
+change only; the mathematical source and verification program are unchanged.
+
+verification/receipt.json: successful verification summary, directly readable.
+verification/sha256.json: exact verified source/configuration hashes.
+verification/logs.zip: every individual verification log and the clearly
+labelled interrupted initial run, with original paths relative to verification/.
+Extract logs.zip only when you want to read the individual logs.
+
+The local .lake build/dependency cache was moved out of this upload folder;
+it is not needed in GitHub. Run bash reproduce.sh to fetch the pinned
+dependencies, rebuild the proof and regenerate individual verification logs.
+That run will create .lake and more log files locally. The new .gitignore
+helps keep generated cache and log files out of later Git commits.
