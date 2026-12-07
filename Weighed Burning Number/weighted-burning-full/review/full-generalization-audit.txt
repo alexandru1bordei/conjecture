@@ -1,0 +1,12 @@
+Generalization.lean: constructive formalization of final arbitrary-center-graph part of Remark 8.
+Namespace VertexWeightedBurning.Generalization.
+centerExtension C constructs a SimpleGraph on Vertex m.
+center_adj proves its induced center adjacency equals C.Adj; adj_noncenter proves every edge incident to a noncenter is exactly the original core local edge.
+weightedExtension C w hm hw explicitly constructs Formal.FiniteWeightedGraph, exact order 5m via core toFin/fromFin bijections, positive uniform weight w, attained maxWeight w.
+connected and centerExtension_connected prove formal weighted-graph and SimpleGraph connectedness from arbitrary C.Connected.
+closed_noncenter_card proves actual finset closed-neighborhood intersection card 2 for every C.
+not_coversIn_two_w and burning_lower_bound prove the obstruction by the original noncenter-capacity counting, not by assuming its conclusion.
+remark8 packages connectedness, order, maxWeight, neighborhood cardinalities, and actual minimum burning lower bound for the explicitly constructed graph.
+remark8_exists gives existential graph form.
+clique_center_example and star_center_example instantiate the universal construction.
+Lean verification of main universal theorem and examples prints only propext, Classical.choice, Quot.sound; no sorry/customaxioms/native_decide.

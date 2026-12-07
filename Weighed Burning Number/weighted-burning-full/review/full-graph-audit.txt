@@ -1,0 +1,8 @@
+GraphStructure.lean compiles successfully with lake env lean GraphStructure.lean.
+No sorry, custom axiom, or native_decide occurs.
+Printed axiom sets for isTree, maxDegree_eq_four, closed_noncenter_card are exactly propext, Classical.choice, Quot.sound.
+Namespace: VertexWeightedBurning.Structure.
+T: SimpleGraph (Vertex m), adjacency definitionally core adj.
+Global Fintype LocalPos instance is authoritative and enumerates all five constructors.
+Key API: vertex_card, noncenter_card, connected, edge_card, edge_card_construction, isTree, degree_v1, degree_u1, degree_u2, degree_v2, degree_center, maxDegree_le_four, maxDegree_eq_four, closed_noncenter_card.
+Additional exact neighbors, block disjointness, noncenters biUnion, and closed-neighborhood pair sets formalize every structural assertion in Definition 3 and Lemma 4.

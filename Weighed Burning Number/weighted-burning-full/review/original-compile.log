@@ -1,0 +1,884 @@
+Counterexample.lean:89:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Counterexample.lean:99:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Counterexample.lean:99:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Counterexample.lean:104:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Counterexample.lean:105:32: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:105:69: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:105:55: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:106:32: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:108:34: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:108:49: error(lean.unknownIdentifier): Unknown identifier `k`
+Counterexample.lean:110:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Counterexample.lean:132:4: error: `VertexWeightedBurning.LocalPos.ofNat` has already been declared
+Counterexample.lean:161:18: error: trying to realize `VertexWeightedBurning.LocalPos.ofNat.eq_1` but `enableRealizationsForConst` must be called for `VertexWeightedBurning.LocalPos.ofNat` first
+Counterexample.lean:161:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑k / 5
+ c := ↑(match LocalPos.ofNat 0 with
+  | LocalPos.v1 => 0
+  | LocalPos.u1 => 1
+  | LocalPos.c => 2
+  | LocalPos.u2 => 3
+  | LocalPos.v2 => 4)
+Counterexample.lean:162:18: error: trying to realize `VertexWeightedBurning.LocalPos.ofNat.eq_1` but `enableRealizationsForConst` must be called for `VertexWeightedBurning.LocalPos.ofNat` first
+Counterexample.lean:162:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑k / 5
+Counterexample.lean:163:18: error: trying to realize `VertexWeightedBurning.LocalPos.ofNat.eq_1` but `enableRealizationsForConst` must be called for `VertexWeightedBurning.LocalPos.ofNat` first
+Counterexample.lean:163:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑k / 5
+ c := ↑(match LocalPos.ofNat 2 with
+  | LocalPos.v1 => 0
+  | LocalPos.u1 => 1
+  | LocalPos.c => 2
+  | LocalPos.u2 => 3
+  | LocalPos.v2 => 4)
+Counterexample.lean:164:18: error: trying to realize `VertexWeightedBurning.LocalPos.ofNat.eq_1` but `enableRealizationsForConst` must be called for `VertexWeightedBurning.LocalPos.ofNat` first
+Counterexample.lean:164:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 2
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑k / 5
+ c := ↑(match LocalPos.ofNat 3 with
+  | LocalPos.v1 => 0
+  | LocalPos.u1 => 1
+  | LocalPos.c => 2
+  | LocalPos.u2 => 3
+  | LocalPos.v2 => 4)
+Counterexample.lean:165:18: error: trying to realize `VertexWeightedBurning.LocalPos.ofNat.eq_1` but `enableRealizationsForConst` must be called for `VertexWeightedBurning.LocalPos.ofNat` first
+Counterexample.lean:165:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 3
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑k / 5
+ c := ↑(match LocalPos.ofNat 4 with
+  | LocalPos.v1 => 0
+  | LocalPos.u1 => 1
+  | LocalPos.c => 2
+  | LocalPos.u2 => 3
+  | LocalPos.v2 => 4)
+Counterexample.lean:161:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LocalPos.ofNat, LocalPos.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Counterexample.lean:162:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LocalPos.ofNat, LocalPos.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Counterexample.lean:163:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LocalPos.ofNat, LocalPos.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Counterexample.lean:164:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LocalPos.ofNat, LocalPos.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Counterexample.lean:165:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LocalPos.ofNat, LocalPos.toNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Counterexample.lean:235:23: error: unsolved goals
+m : Nat
+x : Vertex m
+i : Fin m
+⊢ i = Prod.fst (?m.20 i) ∧
+    (match LocalPos.v1, Prod.snd (?m.20 i) with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:235:52: error: unsolved goals
+m : Nat
+x : Vertex m
+i : Fin m
+⊢ if Prod.fst (?m.20 i) = i then
+    (match Prod.snd (?m.20 i), LocalPos.c with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+  else
+    (match Prod.snd (?m.20 i), LocalPos.c with
+      | LocalPos.c, LocalPos.c => decide (↑(Prod.fst (?m.20 i)) + 1 = ↑i) || decide (↑i + 1 = ↑(Prod.fst (?m.20 i)))
+      | x, x_1 => false) =
+      true
+Counterexample.lean:239:23: error: unsolved goals
+m : Nat
+x : Vertex m
+i : Fin m
+⊢ i = Prod.fst (?m.65 i) ∧
+    (match LocalPos.v2, Prod.snd (?m.65 i) with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:239:52: error: unsolved goals
+m : Nat
+x : Vertex m
+i : Fin m
+⊢ if Prod.fst (?m.65 i) = i then
+    (match Prod.snd (?m.65 i), LocalPos.c with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+  else
+    (match Prod.snd (?m.65 i), LocalPos.c with
+      | LocalPos.c, LocalPos.c => decide (↑(Prod.fst (?m.65 i)) + 1 = ↑i) || decide (↑i + 1 = ↑(Prod.fst (?m.65 i)))
+      | x, x_1 => false) =
+      true
+Counterexample.lean:253:31: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Counterexample.lean:275:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Counterexample.lean:276:15: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  c - d ≥ 0
+  c ≥ 0
+  c + f ≥ -1
+  b ≥ 0
+  b - c - f ≤ 0
+  b - c + e - f ≥ 0
+  b + e ≥ -1
+  a ≥ 1
+where
+ a := ↑m
+ b := ↑t
+ c := ↑(B - (1 + ↑⟨t, ht⟩))
+ d := ↑(Walk.weight wt p)
+ e := ↑(B' - (1 + t))
+ f := ↑↑⟨t, ht⟩
+Counterexample.lean:414:10: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 1
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 1
+  a - c ≤ 0
+  a - d ≤ 0
+  2*a - c ≥ 1
+  2*a - d - f ≥ 1
+  2*a - f ≥ 1
+  3*a - 4*b ≤ -1
+where
+ a := ↑w
+ b := ↑m
+ c := ↑t
+ d := ↑p.length * ↑w
+ e := ↑p.length
+ f := ↑↑⟨t, ht⟩
+Counterexample.lean:508:66: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:509:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 0 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        0 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+          (1 =
+            ↑(match 0 with
+                | ⟨0, isLt⟩ => (1, LocalPos.c)
+                | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:510:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:510:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 0 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        0 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+          (1 =
+            ↑(match 0 with
+                | ⟨0, isLt⟩ => (1, LocalPos.c)
+                | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:511:66: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:512:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 0 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        0 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+          (1 =
+            ↑(match 0 with
+                | ⟨0, isLt⟩ => (1, LocalPos.c)
+                | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:516:67: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:517:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 1 < 4
+⊢ (match 0 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      1 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.u1 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:518:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:518:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 1 < 4
+⊢ (match 0 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      1 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.u1 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:520:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:520:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 1 < 4
+⊢ (match 0 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      1 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.u2 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:521:67: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:522:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 1 < 4
+⊢ (match 0 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      1 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.u2 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:526:66: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:527:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 2 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        2 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+            (↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst =
+              1) ||
+          decide
+            (3 =
+              ↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:528:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:528:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 2 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        2 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+            (↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst =
+              1) ||
+          decide
+            (3 =
+              ↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:529:66: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:530:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 2 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        2 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+            (↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst =
+              1) ||
+          decide
+            (3 =
+              ↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:534:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨1, ⋯⟩
+Counterexample.lean:534:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 3 < 4
+⊢ (match 1 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      3 ∧
+    (match
+        (match 1 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.v1 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+Counterexample.lean:536:66: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨0, ⋯⟩
+Counterexample.lean:537:9: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 3 < 4
+⊢ ¬(match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).fst =
+        2 ∧
+    (match
+        (match 0 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.c with
+      | LocalPos.c, LocalPos.c =>
+        decide
+            (↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst =
+              1) ||
+          decide
+            (3 =
+              ↑(match 0 with
+                  | ⟨0, isLt⟩ => (1, LocalPos.c)
+                  | ⟨1, isLt⟩ => (3, LocalPos.u1)
+                  | ⟨2, isLt⟩ => (3, LocalPos.u2)
+                  | ⟨3, isLt⟩ => (0, LocalPos.v1)
+                  | ⟨4, isLt⟩ => (0, LocalPos.v2)
+                  | ⟨5, isLt⟩ => (2, LocalPos.v1)
+                  | ⟨6, isLt⟩ => (2, LocalPos.v2)
+                  | x => (0, LocalPos.c)).fst)
+      | x, x_1 => false) =
+      true
+Counterexample.lean:539:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  6 ≤ b ≤ 10
+  0 ≤ a ≤ 3
+where
+ a := ↑i
+ b := ↑↑⟨2, ⋯⟩
+Counterexample.lean:539:47: error: unsolved goals
+i : Nat
+hi : i < 4
+x✝ : 3 < 4
+⊢ (match 2 with
+        | ⟨0, isLt⟩ => (1, LocalPos.c)
+        | ⟨1, isLt⟩ => (3, LocalPos.u1)
+        | ⟨2, isLt⟩ => (3, LocalPos.u2)
+        | ⟨3, isLt⟩ => (0, LocalPos.v1)
+        | ⟨4, isLt⟩ => (0, LocalPos.v2)
+        | ⟨5, isLt⟩ => (2, LocalPos.v1)
+        | ⟨6, isLt⟩ => (2, LocalPos.v2)
+        | x => (0, LocalPos.c)).fst =
+      3 ∧
+    (match
+        (match 2 with
+          | ⟨0, isLt⟩ => (1, LocalPos.c)
+          | ⟨1, isLt⟩ => (3, LocalPos.u1)
+          | ⟨2, isLt⟩ => (3, LocalPos.u2)
+          | ⟨3, isLt⟩ => (0, LocalPos.v1)
+          | ⟨4, isLt⟩ => (0, LocalPos.v2)
+          | ⟨5, isLt⟩ => (2, LocalPos.v1)
+          | ⟨6, isLt⟩ => (2, LocalPos.v2)
+          | x => (0, LocalPos.c)).snd,
+        LocalPos.v2 with
+      | LocalPos.v1, LocalPos.u1 => true
+      | LocalPos.u1, LocalPos.v1 => true
+      | LocalPos.u1, LocalPos.c => true
+      | LocalPos.c, LocalPos.u1 => true
+      | LocalPos.c, LocalPos.u2 => true
+      | LocalPos.u2, LocalPos.c => true
+      | LocalPos.u2, LocalPos.v2 => true
+      | LocalPos.v2, LocalPos.u2 => true
+      | x, x_1 => false) =
+      true
+'VertexWeightedBurning.t4_refutes_conjecture' depends on axioms: [propext, sorryAx, Quot.sound]
+'VertexWeightedBurning.t4_burnable_eleven' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'VertexWeightedBurning.infinite_family_disproof' depends on axioms: [propext, sorryAx, Quot.sound]
+'VertexWeightedBurning.unbounded_additive_gap' depends on axioms: [propext, sorryAx, Quot.sound]

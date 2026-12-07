@@ -1,0 +1,233 @@
+--- original-lean-source.md
++++ Counterexample.lean
+@@ -1,12 +1,14 @@
+ /-
+   Counterexample.lean
+-  Self-contained Lean 4 formalization (zero external dependencies) disproving
+-  Conjecture 3.3 of Masinan, Ataiy, Mehrabiun, and Rahmani,
++  Repaired self-contained Lean 4 proof (zero external packages) supporting
++  the refutation of Conjecture 3.3 of Masinan, Ataiy, Mehrabiun, and Rahmani,
+   "Vertex-Weighted Graph Burning: Bounds and Algorithms" (arXiv:2612.02839v1).
+ 
+   Run with:
+     lean Counterexample.lean
+-  or paste directly into https://live.lean-lang.org/
++  See FormalConsequences.lean for the universal conjecture refutation,
++  ceiling-square-root and minimum-burning-number conclusions.
++  See DynamicSemantics.lean for the legal activation process equivalence.
+ -/
+ 
+ namespace VertexWeightedBurning
+@@ -86,7 +88,7 @@
+     by_cases hlt : t < k
+     · have hne : (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) ≠ ⟨t, ht⟩ := by
+         intro h; have := congrArg Fin.val h; dsimp at this; omega
+-      rw [if_neg hne, Nat.add_zero]
++      rw [ite_eq_right hne, Nat.add_zero]
+       have hfun : (fun i : Fin k => if i.castSucc = (⟨t, ht⟩ : Fin (k + 1)) then c else 0) =
+                   (fun i : Fin k => if i = (⟨t, hlt⟩ : Fin k) then c else 0) := by
+         funext ⟨i, hi⟩
+@@ -96,18 +98,18 @@
+             intro heq; exact h (congrArg Fin.val heq)
+           have h2 : (⟨i, hi⟩ : Fin k) ≠ ⟨t, hlt⟩ := by
+             intro heq; exact h (congrArg Fin.val heq)
+-          rw [if_neg h1, if_neg h2]
++          rw [ite_eq_right h1, ite_eq_right h2]
+       rw [hfun]
+       exact finSum_ite_eq ⟨t, hlt⟩ c
+     · have heq : t = k := by omega
+-      subst heq
+-      rw [if_pos rfl]
++      subst t
++      rw [ite_eq_left rfl]
+       have hzero : (fun i : Fin k => if i.castSucc = (⟨k, ht⟩ : Fin (k + 1)) then c else 0) =
+                    (fun _ : Fin k => 0) := by
+         funext ⟨i, hi⟩
+         have hne : (⟨i, hi⟩ : Fin k).castSucc ≠ ⟨k, ht⟩ := by
+           intro h; have := congrArg Fin.val h; dsimp [Fin.castSucc] at this; omega
+-        rw [if_neg hne]
++        rw [ite_eq_right hne]
+       rw [hzero, finSum_const, Nat.mul_zero, Nat.zero_add]
+ 
+ theorem b2n_anyFin_le_finSum : ∀ {k : Nat} (f : Fin k → Bool),
+@@ -129,7 +131,7 @@
+ def LocalPos.toNat : LocalPos → Nat
+   | .v1 => 0 | .u1 => 1 | .c => 2 | .u2 => 3 | .v2 => 4
+ 
+-def LocalPos.ofNat : Nat → LocalPos
++def LocalPos.fromNat : Nat → LocalPos
+   | 0 => .v1 | 1 => .u1 | 2 => .c | 3 => .u2 | _ => .v2
+ 
+ /-- Explicit bijection witnessing |V(T_m)| = 5 * m. -/
+@@ -137,7 +139,7 @@
+   ⟨5 * x.1.val + x.2.toNat, by cases x.2 <;> simp [LocalPos.toNat] <;> omega⟩
+ 
+ def fromFin {m : Nat} (k : Fin (5 * m)) : Vertex m :=
+-  (⟨k.val / 5, by omega⟩, LocalPos.ofNat (k.val % 5))
++  (⟨k.val / 5, by omega⟩, LocalPos.fromNat (k.val % 5))
+ 
+ theorem fromFin_toFin {m : Nat} (x : Vertex m) : fromFin (toFin x) = x := by
+   rcases x with ⟨⟨i, hi⟩, p⟩
+@@ -145,11 +147,11 @@
+     cases p <;> simp [LocalPos.toNat] <;> omega
+   have hmod : (5 * i + p.toNat) % 5 = p.toNat := by
+     cases p <;> simp [LocalPos.toNat] <;> omega
+-  have hp : LocalPos.ofNat p.toNat = p := by cases p <;> rfl
++  have hp : LocalPos.fromNat p.toNat = p := by cases p <;> rfl
+   apply Prod.ext
+   · apply Fin.ext
+     exact hdiv
+-  · change LocalPos.ofNat ((5 * i + p.toNat) % 5) = p
++  · change LocalPos.fromNat ((5 * i + p.toNat) % 5) = p
+     rw [hmod, hp]
+ 
+ theorem toFin_fromFin {m : Nat} (k : Fin (5 * m)) : toFin (fromFin k) = k := by
+@@ -158,11 +160,11 @@
+   dsimp only [toFin, fromFin]
+   have hlt : k % 5 < 5 := Nat.mod_lt k (by omega)
+   match h : k % 5 with
+-  | 0 => simp [h, LocalPos.ofNat, LocalPos.toNat]; omega
+-  | 1 => simp [h, LocalPos.ofNat, LocalPos.toNat]; omega
+-  | 2 => simp [h, LocalPos.ofNat, LocalPos.toNat]; omega
+-  | 3 => simp [h, LocalPos.ofNat, LocalPos.toNat]; omega
+-  | 4 => simp [h, LocalPos.ofNat, LocalPos.toNat]; omega
++  | 0 => simp [LocalPos.fromNat, LocalPos.toNat]; omega
++  | 1 => simp [LocalPos.fromNat, LocalPos.toNat]; omega
++  | 2 => simp [LocalPos.fromNat, LocalPos.toNat]; omega
++  | 3 => simp [LocalPos.fromNat, LocalPos.toNat]; omega
++  | 4 => simp [LocalPos.fromNat, LocalPos.toNat]; omega
+   | _ + 5 => omega
+ 
+ def adjB {m : Nat} (x y : Vertex m) : Bool :=
+@@ -232,11 +234,11 @@
+ 
+ def walkToCenter {m : Nat} (x : Vertex m) : Walk m x (x.1, .c) :=
+   match x with
+-  | (i, .v1) => .cons (by simp [adj, adjB]) (.cons (by simp [adj, adjB]) (.nil _))
++  | (i, .v1) => .cons (y := (i, .u1)) (by simp [adj, adjB]) (.cons (by simp [adj, adjB]) (.nil _))
+   | (i, .u1) => .cons (by simp [adj, adjB]) (.nil _)
+   | (i, .c)  => .nil _
+   | (i, .u2) => .cons (by simp [adj, adjB]) (.nil _)
+-  | (i, .v2) => .cons (by simp [adj, adjB]) (.cons (by simp [adj, adjB]) (.nil _))
++  | (i, .v2) => .cons (y := (i, .u2)) (by simp [adj, adjB]) (.cons (by simp [adj, adjB]) (.nil _))
+ 
+ theorem adj_center_pred {m : Nat} (i : Nat) (hi : i + 1 < m) :
+     adj m (⟨i + 1, hi⟩, .c) (⟨i, by omega⟩, .c) := by
+@@ -250,7 +252,7 @@
+   | i + 1, hi => .cons (adj_center_pred i hi) (walkCenterToZero i (by omega))
+ 
+ /-- T_m is connected for every m ≥ 1. -/
+-theorem t_connected {m : Nat} (hm : 0 < m) (x y : Vertex m) : Nonempty (Walk m x y) :=
++theorem t_connected {m : Nat} (_hm : 0 < m) (x y : Vertex m) : Nonempty (Walk m x y) :=
+   ⟨(walkToCenter x).append
+     ((walkCenterToZero x.1.val x.1.isLt).append
+       ((walkCenterToZero y.1.val y.1.isLt).reverse.append (walkToCenter y).reverse))⟩
+@@ -272,8 +274,11 @@
+   rcases hcov y with ⟨⟨t, ht⟩, p, hp⟩
+   refine ⟨⟨t, by omega⟩, ?_⟩
+   dsimp only
+-  rw [dif_pos ht]
+-  exact ⟨p, by omega⟩
++  rw [dite_eq_left ht]
++  refine ⟨p, ?_⟩
++  change p.weight wt ≤ B - 1 - t at hp
++  change p.weight wt ≤ B' - 1 - t
++  omega
+ 
+ theorem walk_len_zero {m : Nat} {x y : Vertex m} (p : Walk m x y) (h : p.length = 0) :
+     x = y := by
+@@ -397,6 +402,7 @@
+     intro y
+     rcases hcov y with ⟨⟨t, ht⟩, p, hp⟩
+     rw [walk_weight_const] at hp
++    change p.length * w ≤ 2 * w - 1 - t at hp
+     by_cases hlt : t < w
+     · have hlen : p.length ≤ 1 := by
+         by_cases h2 : 2 ≤ p.length
+@@ -464,7 +470,7 @@
+     ¬ BurnableIn m (fun _ => w) B :=
+   fun hburn => not_burnable_two_w m w hw h (burning_monotone (by omega) hB hburn)
+ 
+-/-! ## 5. Corollary 1: Minimal Counterexample (n = 20, w = 5, b_w = 11 > 10) -/
++/-! ## 5. Corollary 1: The 20-Vertex Counterexample (n = 20, w = 5, b_w = 11 > 10) -/
+ 
+ /-- Refutation of Conjecture 3.3: T_4 has n = 20, w_max = 5, n * w_max = 10^2,
+     yet T_4 is not burnable in ≤ 10 rounds. -/
+@@ -472,15 +478,16 @@
+     (5 * 4) * 5 = 10 * 10 ∧ ∀ B ≤ 10, ¬ BurnableIn 4 (fun _ => 5) B :=
+   ⟨rfl, fun _ hB => burning_lower_bound 4 5 _ (by omega) (by omega) hB⟩
+ 
+-def s4 : Fin 11 → Vertex 4
+-  | ⟨0, _⟩ => (⟨1, by omega⟩, .c)
+-  | ⟨1, _⟩ => (⟨3, by omega⟩, .u1)
+-  | ⟨2, _⟩ => (⟨3, by omega⟩, .u2)
+-  | ⟨3, _⟩ => (⟨0, by omega⟩, .v1)
+-  | ⟨4, _⟩ => (⟨0, by omega⟩, .v2)
+-  | ⟨5, _⟩ => (⟨2, by omega⟩, .v1)
+-  | ⟨6, _⟩ => (⟨2, by omega⟩, .v2)
+-  | _      => (⟨0, by omega⟩, .c)
++def s4 (t : Fin 11) : Vertex 4 :=
++  match t.val with
++  | 0 => (⟨1, by omega⟩, .c)
++  | 1 => (⟨3, by omega⟩, .u1)
++  | 2 => (⟨3, by omega⟩, .u2)
++  | 3 => (⟨0, by omega⟩, .v1)
++  | 4 => (⟨0, by omega⟩, .v2)
++  | 5 => (⟨2, by omega⟩, .v1)
++  | 6 => (⟨2, by omega⟩, .v2)
++  | _ => (⟨0, by omega⟩, .c)
+ 
+ private theorem cover0 {t : Fin 11} {y : Vertex 4} (h : s4 t = y) :
+     InWeightedBall 4 (fun _ => 5) (s4 t) (11 - 1 - t.val) y := by
+@@ -505,38 +512,38 @@
+   | 0, _ =>
+     cases p
+     · exact ⟨⟨3, by omega⟩, cover0 rfl⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨0, by omega⟩, .c)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨0, by omega⟩, .c)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+-    · exact ⟨⟨0, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨0, by omega⟩, .c)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨0, by omega⟩, .c)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+     · exact ⟨⟨4, by omega⟩, cover0 rfl⟩
+   | 1, _ =>
+     cases p
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨1, by omega⟩, .u1)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨1, by omega⟩, .u1)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+-    · exact ⟨⟨0, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨0, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
+     · exact ⟨⟨0, by omega⟩, cover0 rfl⟩
+-    · exact ⟨⟨0, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨1, by omega⟩, .u2)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨1, by omega⟩, .u2)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+   | 2, _ =>
+     cases p
+     · exact ⟨⟨5, by omega⟩, cover0 rfl⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+-    · exact ⟨⟨0, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+     · exact ⟨⟨6, by omega⟩, cover0 rfl⟩
+   | 3, _ =>
+     cases p
+-    · exact ⟨⟨1, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨1, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
+     · exact ⟨⟨1, by omega⟩, cover0 rfl⟩
+-    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by omega)
++    · exact ⟨⟨0, by omega⟩, cover2 (z := (⟨2, by omega⟩, .c)) (by simp)
+         (by simp [adj, adjB, s4]) (by simp [adj, adjB])⟩
+     · exact ⟨⟨2, by omega⟩, cover0 rfl⟩
+-    · exact ⟨⟨2, by omega⟩, cover1 (by omega) (by simp [adj, adjB, s4])⟩
++    · exact ⟨⟨2, by omega⟩, cover1 (by simp) (by simp [adj, adjB, s4])⟩
+   | _ + 4, hi => omega
+ 
+ /-! ## 6. Corollary 2: Infinite Counterexample Family & Unbounded Additive Gap -/

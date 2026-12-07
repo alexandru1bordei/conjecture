@@ -1,0 +1,91 @@
+import FullManuscript
+
+/-! Readable expanded statement audit. The verifier separately checks every
+owned declaration and every configured final target, including private ones. -/
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+#print VertexWeightedBurning.Formal.FiniteWeightedGraph
+#print VertexWeightedBurning.Formal.weightedDistance
+#print VertexWeightedBurning.Formal.ceilSqrt
+#print VertexWeightedBurning.Formal.Generic.ActiveBy
+#print VertexWeightedBurning.Formal.Generic.LegalCalendar
+#print VertexWeightedBurning.Formal.Generic.CompletesIn
+#print VertexWeightedBurning.Manuscript.Certificate
+
+#check VertexWeightedBurning.Manuscript.full_manuscript
+#print axioms VertexWeightedBurning.Manuscript.full_manuscript
+#check VertexWeightedBurning.Manuscript.real_ceiling_conjecture_false
+#print axioms VertexWeightedBurning.Manuscript.real_ceiling_conjecture_false
+#check VertexWeightedBurning.Manuscript.t4_real_counterexample
+#print axioms VertexWeightedBurning.Manuscript.t4_real_counterexample
+#check VertexWeightedBurning.Manuscript.model_graph_eq
+#print axioms VertexWeightedBurning.Manuscript.model_graph_eq
+#check VertexWeightedBurning.Formal.Generic.covers_iff_legal_completion
+#print axioms VertexWeightedBurning.Formal.Generic.covers_iff_legal_completion
+#check VertexWeightedBurning.Formal.Generic.completion_iff_distance_balls
+#print axioms VertexWeightedBurning.Formal.Generic.completion_iff_distance_balls
+#check VertexWeightedBurning.Formal.Generic.physical_conjecture_false
+#print axioms VertexWeightedBurning.Formal.Generic.physical_conjecture_false
+#check VertexWeightedBurning.Formal.weightedDistance_uniform
+#print axioms VertexWeightedBurning.Formal.weightedDistance_uniform
+#check VertexWeightedBurning.Formal.uniform_weighted_ball
+#print axioms VertexWeightedBurning.Formal.uniform_weighted_ball
+#check VertexWeightedBurning.Formal.ceilSqrt_eq_real_ceiling
+#print axioms VertexWeightedBurning.Formal.ceilSqrt_eq_real_ceiling
+#check VertexWeightedBurning.Structure.vertex_card
+#print axioms VertexWeightedBurning.Structure.vertex_card
+#check VertexWeightedBurning.Structure.noncenter_card
+#print axioms VertexWeightedBurning.Structure.noncenter_card
+#check VertexWeightedBurning.Structure.edge_card_construction
+#print axioms VertexWeightedBurning.Structure.edge_card_construction
+#check VertexWeightedBurning.Structure.isTree
+#print axioms VertexWeightedBurning.Structure.isTree
+#check VertexWeightedBurning.Structure.maxDegree_eq_four
+#print axioms VertexWeightedBurning.Structure.maxDegree_eq_four
+#check VertexWeightedBurning.Structure.closed_noncenter_card
+#print axioms VertexWeightedBurning.Structure.closed_noncenter_card
+#check VertexWeightedBurning.Formal.treeGraph_burning_lower_bound
+#print axioms VertexWeightedBurning.Formal.treeGraph_burning_lower_bound
+#check VertexWeightedBurning.Formal.t4_counterexample_data
+#print axioms VertexWeightedBurning.Formal.t4_counterexample_data
+#check VertexWeightedBurning.Formal.t4_minimal_within_uniform_family
+#print axioms VertexWeightedBurning.Formal.t4_minimal_within_uniform_family
+#check VertexWeightedBurning.Formal.infinite_family_ceiling_violation
+#print axioms VertexWeightedBurning.Formal.infinite_family_ceiling_violation
+#check VertexWeightedBurning.Formal.unbounded_ceiling_gap
+#print axioms VertexWeightedBurning.Formal.unbounded_ceiling_gap
+#check VertexWeightedBurning.Formal.exists_arbitrarily_large_gap
+#print axioms VertexWeightedBurning.Formal.exists_arbitrarily_large_gap
+#check VertexWeightedBurning.Formal.tendsto_lowerEnvelope_exact
+#print axioms VertexWeightedBurning.Formal.tendsto_lowerEnvelope_exact
+#check VertexWeightedBurning.Formal.normalizedBurning_liminf_lower_bound
+#print axioms VertexWeightedBurning.Formal.normalizedBurning_liminf_lower_bound
+#check VertexWeightedBurning.Formal.tendsto_weight_order_ratio
+#print axioms VertexWeightedBurning.Formal.tendsto_weight_order_ratio
+#check VertexWeightedBurning.Formal.maxWeight_not_isLittleO_order
+#print axioms VertexWeightedBurning.Formal.maxWeight_not_isLittleO_order
+#check VertexWeightedBurning.Formal.no_unrestricted_order_error
+#print axioms VertexWeightedBurning.Formal.no_unrestricted_order_error
+#check VertexWeightedBurning.Generalization.remark8
+#print axioms VertexWeightedBurning.Generalization.remark8
+#check VertexWeightedBurning.Generalization.clique_center_example
+#print axioms VertexWeightedBurning.Generalization.clique_center_example
+#check VertexWeightedBurning.Generalization.star_center_example
+#print axioms VertexWeightedBurning.Generalization.star_center_example
+#check VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_eq
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_eq
+#check VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_card
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_card
+#check VertexWeightedBurning.Formal.ManuscriptDetails.t4_all_floor_radii
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.t4_all_floor_radii
+#check VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_sources_eq_s4
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_sources_eq_s4
+#check VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_floor_cover
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_floor_cover
+#check VertexWeightedBurning.Formal.ManuscriptDetails.infinite_family_square_difference
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.infinite_family_square_difference
+#check VertexWeightedBurning.Formal.ManuscriptDetails.gap_square_difference_pos
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.gap_square_difference_pos
+#check VertexWeightedBurning.Formal.ManuscriptDetails.four_decimal_rounding
+#print axioms VertexWeightedBurning.Formal.ManuscriptDetails.four_decimal_rounding

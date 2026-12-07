@@ -1,0 +1,432 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "build_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checker_invocations": 13,
+  "clean_owned_source_rebuild": true,
+  "compiled_modules": [
+    "Counterexample",
+    "DynamicSemantics",
+    "FormalConsequences",
+    "Asymptotics",
+    "GraphStructure",
+    "Minimality",
+    "Distances",
+    "GenericDynamics",
+    "Generalization",
+    "ManuscriptDetails",
+    "FullManuscript",
+    "Audit",
+    "IndependentAudit"
+  ],
+  "compiler_binary_hashes": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+  },
+  "dependency_integrity": {
+    "Cli": {
+      "expected_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "LeanSearchClient": {
+      "expected_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "Qq": {
+      "expected_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "aesop": {
+      "expected_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "batteries": {
+      "expected_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "importGraph": {
+      "expected_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "mathlib": {
+      "expected_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "plausible": {
+      "expected_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    },
+    "proofwidgets": {
+      "expected_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "resolved_checkout": "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "tracked_tree_clean": true,
+      "untracked_files_ignored": true
+    }
+  },
+  "dependency_revisions_and_tracked_trees_checked_before_and_after": true,
+  "excluded_claims": [
+    "No minimality among all weighted graphs is claimed; the PDF states minimality only within the displayed uniform family.",
+    "Bibliographic history and worldwide priority are not mathematical Lean theorem statements.",
+    "The cited external article's entire Theorem3.6 is not reproduced; the counterexample consequence in Remark8 is formally proved."
+  ],
+  "external_dependencies": [
+    "Cli",
+    "LeanSearchClient",
+    "Qq",
+    "aesop",
+    "batteries",
+    "importGraph",
+    "mathlib",
+    "plausible",
+    "proofwidgets"
+  ],
+  "forbidden_proof_shortcuts_found": [],
+  "import_only_prefix_modules_with_zero_declarations": [],
+  "independent_statement_audit_exit_code": 0,
+  "kernel_replay_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "kernel_replay_selections": {
+    "Asymptotics": [
+      "Asymptotics"
+    ],
+    "Audit": [
+      "Audit"
+    ],
+    "Counterexample": [
+      "Counterexample"
+    ],
+    "Distances": [
+      "Distances"
+    ],
+    "DynamicSemantics": [
+      "DynamicSemantics"
+    ],
+    "FormalConsequences": [
+      "FormalConsequences"
+    ],
+    "FullManuscript": [
+      "FullManuscript"
+    ],
+    "Generalization": [
+      "Generalization"
+    ],
+    "GenericDynamics": [
+      "GenericDynamics"
+    ],
+    "GraphStructure": [
+      "GraphStructure"
+    ],
+    "IndependentAudit": [
+      "IndependentAudit"
+    ],
+    "ManuscriptDetails": [
+      "ManuscriptDetails"
+    ],
+    "Minimality": [
+      "Minimality"
+    ]
+  },
+  "kernel_replayed_modules": [
+    "Counterexample",
+    "DynamicSemantics",
+    "FormalConsequences",
+    "Asymptotics",
+    "GraphStructure",
+    "Minimality",
+    "Distances",
+    "GenericDynamics",
+    "Generalization",
+    "ManuscriptDetails",
+    "FullManuscript",
+    "Audit",
+    "IndependentAudit"
+  ],
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_commit_pin": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "lean_import_search_path": [
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/Cli/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/batteries/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/Qq/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/aesop/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/plausible/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/outputs/weighted-burning-full/.lake/build/lib/lean",
+    "/Users/alexandrubordei/Documents/Codex/2026-11-28/so/work/lean-tools/elan/toolchains/leanprover--lean4---v4.36.0/lib/lean"
+  ],
+  "lean_toolchain_pin": "leanprover/lean4:v4.36.0",
+  "limits": "Formal targets only; no claim of worldwide priority or external peer review.",
+  "logs": "logs.zip",
+  "logs_sha256": "be7af543897319cf45b9d6d6057c8342b241373103879d1ee7b75d8b14f34b50",
+  "mathlib_cache_requested": false,
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "max_internal_module_tasks_scheduled": 1,
+  "max_parallel_checker_processes": 1,
+  "owned_axiom_audit_exit_code": 0,
+  "owned_declaration_counts_by_module": {
+    "Asymptotics": 40,
+    "Audit": 0,
+    "Counterexample": 312,
+    "Distances": 42,
+    "DynamicSemantics": 42,
+    "FormalConsequences": 133,
+    "FullManuscript": 41,
+    "Generalization": 103,
+    "GenericDynamics": 47,
+    "GraphStructure": 83,
+    "IndependentAudit": 7,
+    "ManuscriptDetails": 23,
+    "Minimality": 120
+  },
+  "owned_declarations_audited": 993,
+  "scope_statement": "Full formalization of the mathematical results and explicit witness calculations proved or newly asserted in the supplied three-page counterexample manuscript: generic weighted distances and legal-process cover equivalence; exact ordinary-distance/floor and real-ceiling bridges; tree/cardinality/edge/degree/neighborhood claims; main lower bound; exact 20-vertex example; lexicographic minimality within the uniform family; infinite and arbitrarily large gaps; real liminf at least4/sqrt15>1 and weight/order limit4/15; failure of little-o and unrestricted vanishing-error bounds; arbitrary connected center graphs, stars and cliques; exact listed 12-vertex ball, source list, radius table, polynomial identities and four-decimal enclosure. Theorems cited from the external source are not all reproved: the manuscript's own consequence about omitting its hypothesis is proved directly, without assuming the external asymptotic upper theorem.",
+  "source_hashes": "sha256.json",
+  "source_unchanged_during_verification": true,
+  "statement_audit_exit_code": 0,
+  "status": "PASS",
+  "targets": {
+    "VertexWeightedBurning.Formal.Generic.completion_iff_distance_balls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.Generic.covers_iff_legal_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.Generic.physical_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.four_decimal_rounding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.gap_square_difference_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.infinite_family_square_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.t4_all_floor_radii": [],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_floor_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.t4_displayed_sources_eq_s4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ManuscriptDetails.t4_radius_two_ball_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.ceilSqrt_eq_real_ceiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.exists_arbitrarily_large_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.infinite_family_ceiling_violation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.maxWeight_not_isLittleO_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.no_unrestricted_order_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.normalizedBurning_liminf_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.t4_counterexample_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.t4_minimal_within_uniform_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.tendsto_lowerEnvelope_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.tendsto_weight_order_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.treeGraph_burning_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.unbounded_ceiling_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.uniform_weighted_ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Formal.weightedDistance_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Generalization.clique_center_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Generalization.remark8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Generalization.star_center_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Manuscript.full_manuscript": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Manuscript.model_graph_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Manuscript.real_ceiling_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Manuscript.t4_real_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.closed_noncenter_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.edge_card_construction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.isTree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.maxDegree_eq_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.noncenter_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VertexWeightedBurning.Structure.vertex_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "verified_at_utc": "2026-12-06T09:09:47.680289+00:00"
+}

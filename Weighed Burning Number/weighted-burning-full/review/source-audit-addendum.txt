@@ -1,0 +1,83 @@
+ADVERSARIAL SEMANTIC ADDENDUM — 6 December 2026
+
+Read-only review of:
+  work/weighted-burning-lean/DynamicSemantics.lean
+  work/weighted-burning-lean/FormalConsequences.lean
+Primary comparison: Definition 2.1 and Lemma 2.5,
+  https://arxiv.org/html/2612.02839v1
+Compilation and axiom verification are the parent reviewer's separate checks.
+
+Verdict
+No semantic counterexample or vacuous finite-graph witness was found.
+ActiveBy is a faithful model of which vertices are active BY a round.
+It is an abstraction of activation times, not an explicit resistance-counter
+or once-only transmission event log. That distinction does not change burning
+completion times or source legality.
+
+Why repeated transmission cannot accelerate fire
+DynamicSemantics.lean:14–22 introduces ignite, persistence, and transmission
+from an ActiveBy fact. Let tau(x) be x's first activation time in the physical
+process. The semantic invariant is:
+  ActiveBy wt sources allowed t x  implies  tau(x) <= t.
+For the transmit constructor, the physical once-only transmission already
+occurred at tau(x)+wt(x), which is <=t+wt(x). Its neighbor is consequently
+active BY the conclusion's time. If t is later than tau(x), the constructor
+merely gives a weaker/later deadline. It never produces an earlier arrival.
+Later fire does not reset a clock anywhere in this inductive definition.
+
+Conversely, an actual first-activation event is either an allowed ignition,
+represented by ignite, or a neighbor's transmission at its own first activation
+time plus its weight, represented by transmit. Persistence then gives all
+later ActiveBy facts. Induction on physical event times proves this converse;
+positive weights ensure transmissions depend on strictly earlier activations.
+These two arguments establish observational equivalence for activation by
+each round. A separate Lean state machine carrying remaining resistance and
+a once-only flag, together with a formal simulation theorem, is not present.
+No mathematical discrepancy makes that additional machinery necessary here.
+
+Timing, legality, and calendar review
+The index i denotes ignition in round i+1. LegalCalendar at lines 24–26 tests
+absence of ActiveBy at time i, the end of the previous round. Thus a vertex
+reached concurrently during round i+1 remains eligible at that round's start.
+Each Fin B index has one proposed vertex and one Boolean-like allowed
+predicate, so no calendar can select two sources in one round. Sources cannot
+occur before round 1. Positive weights and finite inductive derivations rule
+out activation from an ungrounded cycle or from a future source.
+
+keptCalendar uses the unrestricted calendar only to decide which proposed
+ignitions were redundant. This creates no circular assumption: the strong
+time induction in skip_active_sources constructs every retained-calendar
+activation using strictly earlier facts; enlarge_calendar proves the reverse
+inclusion. keptCalendar_legal then rules out every forbidden earlier
+activation. Hence repeated centers are removed without changing activation
+times. burnable_iff_legal_activation is consequently substantive in both
+directions; hlegal being unused in its reverse direction is legitimate,
+because even unrestricted activation implies a covering witness.
+
+Finite-graph and minimum review
+FormalConsequences.lean's FiniteWeightedGraph has inverse encoding/decoding
+maps with Fin order, order>0, symmetric irreflexive adjacency, positive weights,
+and both an attained maximum and its vertexwise upper bound. Therefore its
+order and maximum are certified data, not arbitrary labels, and its vertex
+type is nonempty and finite. Connected requires walks between every pair.
+The explicit T4 instance supplies all of these witnesses.
+
+CoversIn uses the same delay convention and zero-based radii as the core.
+coversIn_order supplies an actual completion witness. burningNumber is the
+least covering time with a theorem proving attainment and minimality, rather
+than an unconstrained natural number. burningNumber_pos excludes the zero-time
+case for these nonempty graphs. ceilSqrt_le_iff characterizes the integer
+ceiling square root correctly. The T4 refutation instantiates the universal
+claim at an explicitly connected graph of order 20, maximum weight 5, actual
+covering minimum 11, and ceiling bound 10. It is not vacuous.
+
+Precise formal scope
+FormalConsequences defines and refutes a universal COVERING conjecture on its
+generic finite graph structure. DynamicSemantics proves equivalence with its
+legal activation calendars for the T_m vertex/adjacency family under every
+positive weight assignment. treeGraph_covers_iff connects those family covers
+to the generic CoversIn model. Together they validate the dynamic T4 witness
+and all finite family lower/upper completion bounds. A generic arbitrary-graph
+activation equivalence is not separately implemented. The real liminf ratio,
+real square root interpretation, and little-o statements remain mathematical
+consequences rather than theorems of these two Lean files.

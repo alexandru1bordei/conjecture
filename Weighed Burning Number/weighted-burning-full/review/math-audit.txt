@@ -1,0 +1,127 @@
+INDEPENDENT MATHEMATICAL AND FORMAL-SCOPE AUDIT
+Inputs: manuscript-extracted.txt; supplied lean_4_formal_verification.md.
+This report separates mathematical checking from compilation (performed by parent).
+It audits the supplied source before any package repairs or additional theorems.
+The identification of the covering model with the cited paper's process depends
+on that paper's Lemma 2.5; external-source verification is a separate check.
+
+1. MATHEMATICAL RESULT
+The principal counterexample and calculations are correct, conditional on the
+covering characterization reproduced in the PDF.
+
+At B=2w, there are exactly w radius-1 closed neighborhoods and w singleton
+balls. Each closed neighborhood contains exactly two noncenters, and each
+singleton at most one. The 4m noncenters cannot be covered if 3w<4m.
+If the burning number were smaller than 2w, one must use monotonicity/padding
+of a covering sequence to obtain a 2w-round cover. This is valid; supplied
+Lean explicitly proves this in burning_monotone and burning_lower_bound.
+
+For m=4,w=5: 3w=15<16=4m and nw=100. The stated 11-source sequence is correct.
+Its ball sizes are [12,3,3,2,2,2,1,1,1,1,1], and its numbers of newly covered
+vertices are [12,2,2,1,1,1,1,0,0,0,0]. Thus it covers exactly all 20 vertices.
+The radius-2 ball centered at c2 has the 12 vertices claimed. The remaining
+new coverage is the four noncenters of block 4, leaves v1,1 and v1,2, and
+leaves v3,1 and v3,2. Hence the lower bound and witness give exact value 11.
+
+For m=3t+1,w=4t+1,t>=1:
+  nw=(15t+5)(4t+1)=60t^2+35t+5;
+  (8t+2)^2-nw=4t^2-3t-1=(4t+1)(t-1)>=0;
+  3w=12t+3<12t+4=4m; 2w+1=8t+3.
+All assertions in Corollary 7(1) follow.
+
+For t=4s+10,s>=0:
+  m=12s+31,n=60s+155,w=16s+41;
+  nw=960s^2+4940s+6355;
+  (31s+80)^2-nw=s^2+20s+45>0;
+  2w+1=32s+83.
+Thus ceiling sqrt(nw)<=31s+80 and the additive gap is at least s+3.
+The weaker <= square inequality in supplied Lean is sufficient.
+
+The ratio lower bound follows from
+  (8t+3)/sqrt(60t^2+35t+5) -> 8/sqrt(60)=4/sqrt(15)>1.
+Its decimal value is approximately 1.032795559. Taking liminf is legitimate
+without knowing an upper asymptotic formula for the burning number.
+Also w/n=(4t+1)/(15t+5)->4/15, so this sequence genuinely shows the small-weight
+hypothesis cannot simply be deleted from a universal (1+o(1)) bound.
+
+Graph claims: the construction is simple and connected, has 5m vertices,
+4m+(m-1)=5m-1 edges for m>=1, and is therefore a tree. Leaf degrees are 1,
+arm-intermediate degrees 2, and center degrees are 2 plus their degrees in
+the center path. Maximum degree is <=4, with equality when m>=3.
+The lower-bound argument survives any replacement of center-path edges by
+an arbitrary connected simple graph on the centers; those edges do not add
+noncenter neighbors to any closed neighborhood. Such replacements need not
+remain trees or have maximum degree <=4, which the PDF does not claim.
+
+2. MINIMALITY LABEL
+The supplied manuscript gives no argument ruling out counterexamples with
+m<4, and the supplied Lean contains no minimality theorem. A safe supported
+label is "A 20-vertex counterexample" or "Smallest counterexample certified
+by Theorem 5". The latter minimality follows directly: the theorem can refute
+the conjecture only if 5m<=4w and 3w<=4m-1, whence
+15m<=12w<=16m-4 and m>=4. At m=4 these inequalities force w=5.
+This shows minimality of this proof criterion, not all possible covers.
+
+Independent supplementary computation found and directly validated covers
+at B=ceil(sqrt(5mw)) for all m=1,2,3 and 1<=w<=5m-2 (24 cases), and m=4,
+1<=w<=4 (4 cases). The 28 explicit certificates are saved separately in
+small-family-certificates.json. A vertex number is 5*i+p with zero-based
+block i and p=0,1,2,3,4 corresponding to v1,u1,c,u2,v2.
+For w>=5m-1 the conjectured bound is >=5m and listing every vertex gives a
+cover. Consequently these finite certificates support actual minimality
+in increasing m, then w. They are independent computations, not additions
+to the supplied Lean proof and not a proof present in the manuscript.
+
+3. EXACT SCOPE OF THE SUPPLIED LEAN
+Fully represented and proved, subject to compilation:
+- Vertex type Fin m x LocalPos; both inverses of explicit maps with Fin(5*m)
+  (fromFin_toFin and toFin_fromFin). Thus order 5m IS formally witnessed by
+  an explicit bijection. There is no Fintype.card theorem, but it would be
+  wrong to say cardinality is simply unproved.
+- The intended adjacency, its symmetry and irreflexivity (adj_symm,
+  adj_irrefl), and walk connectivity (t_connected).
+- Walk weight as source-inclusive, destination-exclusive sum; constant
+  weights give walk length times w (walk_weight_const).
+- Boolean noncenter counting and the two-per-neighborhood lemma
+  (totalPrimeSum_closedNb); singleton count <=1.
+- Cover impossibility at 2w (not_burnable_two_w) and all smaller B
+  (burning_lower_bound), under hw>=1 and 3*w<4*m.
+- T4 noncoverability in every B<=10 plus arithmetic 20*5=10*10
+  (t4_refutes_conjecture).
+- The concrete 11-round walk-cover witness s4 (t4_burnable_eleven).
+- Infinite_family_disproof: a natural-number square upper bound for nw,
+  and no covers in B<=8t+2, for all t>=1 represented as k+1.
+- Unbounded_additive_gap: nw<=(31s+80)^2 and no covers for every
+  B<=(31s+80)+(s+2)=32s+82, for all natural s.
+
+Missing from the supplied formalization (comments are not proofs):
+- A definition of the actual evolving weighted-burning process, and a
+  theorem equating that process with BurnableIn. BurnableIn is DEFINED by
+  the covering characterization, citing Lemma 2.5 only in a comment.
+- A shortest-path-distance function and a full theorem about floor(k/w)
+  balls. The necessary walk length <=1 or =0 consequences ARE proved
+  directly, so the main counting proof does not require this missing API.
+- A burning-number function as the least positive B. Exact 11 is encoded
+  by separate existence at 11 and impossibility at all B<=10, rather than
+  by a theorem literally stating a minimum equals 11.
+- A generic maximum-weight operation or a theorem asserting wmax=w.
+- Edge count, acyclicity/treeness, degree bounds, or degree exactly four.
+- Real square roots, ceiling square roots, or their comparison lemmas.
+  The displayed square inequalities are mathematical sufficient conditions,
+  not formal square-root/ceiling conclusions.
+- A universally quantified finite-graph conjecture and a theorem literally
+  negating it. The named refutation theorem states the specific arithmetic
+  fact and specific noncoverability proposition above.
+- Minimality of the counterexample within the family or among all graphs.
+- Real limits, liminf ratio >=4/sqrt(15), w/n limit 4/15, little-o claims,
+  or the analytic interpretation of the cited asymptotic theorem.
+- The arbitrary-connected-center-graph generalization; adjB fixes a path.
+
+4. RECOMMENDED PRESENTATION OF VALIDATION
+Describe the original supplied Lean as checking the finite covering argument,
+20-vertex witness, and integer arithmetic behind the infinite/unbounded
+families. Document separately the external Lemma 2.5 bridge, elementary
+square-root/ceiling interpretation, graph tree/degree facts, minimality
+qualification, and analytic corollaries unless new theorems are added.
+Do not claim that the entire PDF or the dynamic process is formally verified
+merely because the named source theorems compile.

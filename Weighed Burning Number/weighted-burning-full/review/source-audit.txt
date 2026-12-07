@@ -1,0 +1,65 @@
+SOURCE AND SEMANTIC AUDIT — 6 December 2026
+
+Primary source checked
+https://arxiv.org/html/2612.02839v1
+https://arxiv.org/pdf/2612.02839v1
+https://arxiv.org/abs/2612.02839
+
+The official current abstract lists only v1, submitted 1 December 2026,
+22:12:56 UTC. No primary prior resolution appeared in targeted title/identifier
+counterexample searches. This limited search does not establish novelty.
+
+Exact conventions (primary HTML sections 2–3)
+Weights are positive integers. Definition 2.1 activates a source immediately
+in round t; it transmits in round t+w(v). Source selection and transmission
+are concurrent. Completion requires activation of all vertices, not complete
+transmission. Definition 2.2 charges the starting vertex and internal vertices,
+excluding the destination; the trivial path costs zero. Proposition 2.3(3)
+gives d_w=q*d_G for uniform weight q. Lemma 2.5 uses B centers with radii
+B-i, explicitly permitting repeats; already active centers are skipped.
+Conjecture 3.3 states b_w<=ceil(sqrt(n*w_max)) for connected graphs, without
+an upper restriction on weights. Its following paragraph reduces interesting
+uniform-tree cases to 1<=W<n; W>=n is trivial. Theorem 3.6 requires both
+n→infinity and w_max=o(n).
+
+Independent mathematical/semantic findings
+1. The manuscript and Lean use walks instead of the source's paths. This is
+   harmless for positive weights: removing each closed subwalk preserves
+   endpoints and cannot increase cost. The minimum walk cost equals the
+   minimum simple-path cost. In particular, the uniform specialization is
+   exact, rather than an assumption about spreading.
+2. The Lean zero-based expression B-1-t.val equals the manuscript's B-i
+   for i=t.val+1 and t:Fin B. Natural-number subtraction introduces no
+   off-by-one problem on that domain. Allowing B=0 internally is harmless
+   for the nonempty instances and claims in question.
+3. Repeated c1 entries in the B=11 certificate do not purport to activate an
+   active vertex again. They are cover padding. A legal schedule selects the
+   seven listed initial centers when inactive and makes no selection in the
+   remaining rounds; the last leaf v_(3,2), selected in round 7, activates
+   immediately. Remaining transmissions complete all other coverage by 11.
+4. For B=2w, exactly w cover balls have ordinary radius 1 and w have radius
+   0. Every radius-1 ball intersects the 4m noncenters in exactly two
+   vertices. Thus their union can cover at most 3w noncenters. No disjointness
+   assumption is needed. When 3w<4m this contradicts covering all vertices.
+   At m=4,w=5, this proves b_w>=11 while ceil(sqrt(20*5))=10. The listed
+   radius-2/radius-1/singleton certificate proves the matching upper bound.
+5. The infinite family has w/n→4/15, outside w_max=o(n), and lower ratio
+   8/sqrt(60)=4/sqrt(15)>1. It shows the asymptotic theorem cannot hold for
+   all weight scales after its small-o assumption is deleted; it does not
+   claim that small-o is the weakest possible sufficient assumption.
+6. The source does not require a Hamiltonian path. These trees have many
+   leaves, so the source's Hamiltonian-path special case poses no conflict.
+
+Minor presentation gap and independent check
+The manuscript labels the 20-vertex example 'Minimal counterexample in this
+family' but supplies no small-case proof. An independent exact bitmask cover
+enumeration verified the conjectured bound for m=1,2,3 and every integer
+1<=w<5m (respectively 4,9,14 cases). For w>=5m, the trivial b_w<=5m proves
+the bound. Thus order-minimality within this uniform T_m family is supported;
+the manuscript should add the check/proof or remove 'Minimal'. This does not
+affect refutation, and says nothing about minimality among all graphs.
+
+Scope
+This file audits interpretation and mathematical implications, not Lean
+compilation or axiom accounting. Those are separate checks. No fatal semantic
+gap was found between the counterexample and the stated v1 conjecture.

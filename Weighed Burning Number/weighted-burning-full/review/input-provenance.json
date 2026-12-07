@@ -1,0 +1,14 @@
+{
+  "original-lean-source.md": {
+    "sha256": "6614dd4b139702bb52a8ace7c44cc859f23127eeabe07e0cd15b465e1b7fdc5b",
+    "description": "User-supplied input, preserved without modification"
+  },
+  "original-manuscript.pdf": {
+    "sha256": "023dda7ea6e057264dfae11ed1fc732a4b65eb03e0c4f4c5b2dcf83de14cb091",
+    "description": "User-supplied input, preserved without modification"
+  },
+  "original-compile.log": {
+    "sha256": "e337a1e772edca26cfbd41da9fb5fa30cfc85767e48154ec98a906253f66114e",
+    "description": "Actual failed original-source compilation under Lean4.36.0"
+  }
+}
